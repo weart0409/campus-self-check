@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>부댕이의 자기이해 해방일지 — Presentation</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --cream: #f7f4ed;
+      --off-white: #fcfbf8;
+      --warm-tint: #f1ede3;
+      --charcoal: #1c1c1c;
+      --charcoal-83: rgba(28, 28, 28, 0.83);
+      --charcoal-82: rgba(28, 28, 28, 0.82);
+      --muted: #5f5f5d;
+      --border: #eceae4;
+      --border-strong: rgba(28, 28, 28, 0.4);
+      --accent-blue: #1d5bbf;
+      --accent-teal: #0f766e;
+      --accent-rose: #be123c;
+      --btn-inset: rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", ui-sans-serif, system-ui, -apple-system, "Malgun Gothic", sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 244, 237, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.3px; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 9999px; padding: 5px 14px; font-size: 12.5px; font-weight: 600; color: var(--charcoal);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-dark {
+      background: var(--charcoal); color: var(--off-white); border: none; border-radius: 6px;
+      padding: 8px 16px; font-size: 13.5px; cursor: pointer; box-shadow: var(--btn-inset);
+      font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+    }
+    .btn-dark:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--charcoal); border: 1px solid var(--border-strong);
+      border-radius: 6px; padding: 7px 14px; font-size: 13.5px; cursor: pointer; font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .btn-ghost:hover { background: rgba(28, 28, 28, 0.04); }
+
+    .stage-wrap {
+      flex: 1; max-width: 1260px; width: 100%; margin: 0 auto;
+      padding: 26px 24px 86px; display: flex; gap: 24px; align-items: flex-start;
+    }
+    .slide-viewport { flex: 1; min-width: 0; }
+
+    /* Easing animation ("어징 효과") */
+    @keyframes slideEaseIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(3px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.85; }
+      50% { transform: translateY(-6px) rotate(12deg) scale(1.12); opacity: 1; }
+    }
+
+    .slide {
+      display: none;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(251, 146, 60, 0.09), transparent 38%),
+        radial-gradient(circle at 8% 92%, rgba(29, 91, 191, 0.07), transparent 40%),
+        var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 38px 44px;
+      min-height: 650px;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide.active {
+      display: flex; flex-direction: column; justify-content: space-between;
+      animation: slideEaseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide.active .ease-item {
+      animation: slideEaseIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .slide.active .ease-d1 { animation-delay: 0.06s; }
+    .slide.active .ease-d2 { animation-delay: 0.14s; }
+    .slide.active .ease-d3 { animation-delay: 0.22s; }
+
+    .slide.dark-editorial {
+      background:
+        radial-gradient(circle at 86% 16%, rgba(59, 130, 246, 0.18), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.10), transparent 45%),
+        var(--charcoal);
+      color: var(--off-white);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .star-sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatStar 3.8s ease-in-out infinite;
+    }
+
+    .slide-title {
+      font-size: 34px; font-weight: 600; letter-spacing: -1.1px;
+      line-height: 1.22; margin-top: 10px; word-break: keep-all;
+    }
+    .hero-title {
+      font-size: 56px; font-weight: 600; letter-spacing: -1.6px;
+      line-height: 1.08; margin: 12px 0 12px; word-break: keep-all;
+    }
+    .hero-sub {
+      font-size: 21px; color: rgba(252, 251, 248, 0.9); margin-bottom: 18px; word-break: keep-all;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; margin: 8px 0; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 8px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 10px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 10px 0; }
+
+    .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .toc-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(59,130,246,0.45);
+      border-radius: 10px; padding: 10px 14px; cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+    .toc-card:hover { transform: translateY(-2px); background: rgba(59,130,246,0.16); }
+
+    .card {
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-dark {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .callout-dark {
+      background: linear-gradient(135deg, #1c1c1c 0%, #2a2926 100%);
+      color: var(--off-white); border-radius: 12px; padding: 18px 24px;
+      margin-top: 14px; font-size: 17.5px; line-height: 1.55; word-break: keep-all;
+      box-shadow: var(--btn-inset);
+    }
+
+    .card h3 { font-size: 17.5px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.4px; }
+    .card p, .card li { font-size: 14.8px; color: var(--charcoal-82); line-height: 1.58; word-break: keep-all; }
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 6px; }
+
+    .img-frame {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .img-frame img { max-width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; }
+
+    .photo-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .photo-collage img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); }
+
+    .slide-footer {
+      border-top: 1px solid var(--border); padding-top: 10px; margin-top: 14px;
+      font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px;
+    }
+    .dark-editorial .slide-footer { border-top-color: rgba(255,255,255,0.12); color: rgba(252,251,248,0.65); }
+
+    .script-panel {
+      width: 340px; background: var(--off-white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; position: sticky; top: 76px; display: none;
+    }
+    .script-panel.open { display: block; }
+    .script-panel h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .script-time { font-size: 12px; color: var(--accent-blue); font-weight: 600; margin-bottom: 12px; }
+    .script-body { font-size: 13.8px; color: var(--charcoal-83); line-height: 1.65; white-space: pre-line; }
+
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(247, 244, 237, 0.94); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding: 10px 28px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 50;
+    }
+    .progress-track { flex: 1; max-width: 420px; height: 6px; background: var(--border); border-radius: 9999px; overflow: hidden; margin: 0 18px; }
+    .progress-fill { height: 100%; background: var(--charcoal); width: 8%; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-2-eq, .grid-3, .grid-4, .toc-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 36px; }
+      .stage-wrap { flex-direction: column; }
+      .script-panel { width: 100%; position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand">
+      <span class="pill-badge">✦ PNU 데이터리터러시</span>
+      <span>부댕이의 자기이해 해방일지</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" id="toggle-script">🎙️ 3분 발표 대본 보기</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="slide-viewport">
+
+      <!-- SLIDE 1: Cover + Stars + Full TOC (No Slide 2) -->
+      <section class="slide dark-editorial active" data-time="0:00 ~ 0:20" data-script="안녕하세요, 심리학과 김영은입니다. 오늘 발표 제목은 <부댕이의 자기이해 해방일지>입니다. 세상과 타인의 기준에서 벗어나, 자기이해를 통해 나만의 선택 기준을 찾아가는 6단계 여정을 지금 시작합니다.">
+        <div class="star-sparkle" style="top:32px;right:260px;font-size:26px;color:#f59e0b;">✦</div>
+        <div class="star-sparkle" style="top:90px;right:48px;font-size:20px;color:#fde68a;animation-delay:0.9s;">✦</div>
+        <div class="star-sparkle" style="bottom:85px;right:56px;font-size:22px;color:#93c5fd;animation-delay:1.6s;">✦</div>
+        <div>
+          <span class="pill-badge" style="background:rgba(255,255,255,0.1);color:#fcfbf8;border-color:rgba(255,255,255,0.2);">데이터리터러시 교과목 기말 프로젝트 · PNU Students</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:12px;">
+            <div style="flex:1;" class="ease-item ease-d1">
+              <h1 class="hero-title">부댕이의 자기이해 해방일지</h1>
+              <p class="hero-sub">자기이해 × 대학 생활 속 경험을 연결해, 나만의 선택 기준과 스토리를 찾다.</p>
+              <div class="card-dark">
+                <p style="font-size:15.5px;color:#fcfbf8;margin-bottom:6px;"><strong>★ 해방(解放)</strong>: 세상과 타인의 기준에서, 자기이해로 나만의 선택 기준을 찾다.</p>
+                <p style="font-size:15px;color:rgba(252,251,248,0.85);">“지금의 나에게, 앞으로의 나에게 줄 선물. 나만의 자기이해 보고서”</p>
+              </div>
+              <p style="font-size:13.5px;font-weight:600;color:#fde68a;margin-top:16px;">✦ 발표 전체 목차 (클릭 시 이동)</p>
+              <div class="toc-grid ease-item ease-d2">
+                <div class="toc-card" data-jump="1"><strong style="color:#93c5fd;font-size:13px;">01 데이터 출발점</strong><br/><span style="font-size:12px;color:#fcfbf8;">WHR 145국 &amp; 선택자유 102위</span></div>
+                <div class="toc-card" data-jump="2"><strong style="color:#93c5fd;font-size:13px;">02 선택 자유 예측</strong><br/><span style="font-size:12px;color:#fcfbf8;">단독 개선 시 67위→47위(+20)</span></div>
+                <div class="toc-card" data-jump="3"><strong style="color:#93c5fd;font-size:13px;">03 대학생 미래불안</strong><br/><span style="font-size:12px;color:#fcfbf8;">10명 중 7명 불안·진로 67.1%</span></div>
+                <div class="toc-card" data-jump="5"><strong style="color:#93c5fd;font-size:13px;">04 현장 병목 &amp; 해법</strong><br/><span style="font-size:12px;color:#fcfbf8;">파편화 진단 → 자기이해 통합</span></div>
+                <div class="toc-card" data-jump="7"><strong style="color:#93c5fd;font-size:13px;">05 웹 A/B 테스트</strong><br/><span style="font-size:12px;color:#fcfbf8;">CTR 81.8%(+21.8%p) 실증</span></div>
+                <div class="toc-card" data-jump="9"><strong style="color:#93c5fd;font-size:13px;">06 리캡 웹앱 &amp; 결론</strong><br/><span style="font-size:12px;color:#fcfbf8;">2026-2 실제 구현 &amp; 해방일지</span></div>
+              </div>
+            </div>
+            <img class="ease-item ease-d2" src="outputs/ppt_assets/slide01_img1.png" alt="부댕이 캐릭터" style="width:270px;height:auto;border-radius:18px;" />
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>202306273 심리학과 김영은 · World Happiness Report · 웹 A/B 테스트 · 2026-2 리캡 웹앱</span>
+          <span>1 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WHR Data (New Lovable Chart) -->
+      <section class="slide" data-time="0:20 ~ 0:35" data-script="출발점은 2019년부터 2025년까지 145개국을 추적한 세계 행복 보고서 데이터입니다. 한국은 건강수명 6위, GDP 상위 25%이지만 고소득국 내에서는 돈과 건강수명이 행복과 유의한 상관을 보이지 않았습니다. 대신 행복과 가장 강하게 맞물린 변수는 '삶의 선택 자유'였고, 한국은 145개국 중 102위(하위 30.1%)였습니다.">
+        <div>
+          <span class="pill-badge">01 · 출발점 (WHR 데이터 분석)</span>
+          <h2 class="slide-title ease-item ease-d1">경제·건강 최상위권 한국, 낮은 행복의 병목은 ‘삶의 선택 자유’(102위)입니다.</h2>
+          <div class="grid-2 ease-item ease-d2" style="margin-top:16px;">
+            <div class="img-frame">
+              <img src="outputs/ppt_assets/slide03_img1.png" alt="2025 대한민국 6대 요인 글로벌 상대 위치" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card">
+                <h3>WHR 데이터 요약 &amp; 고소득은 행복과 무관</h3>
+                <p>• <strong>데이터:</strong> WHR(2019~2025) 145국 7개년 패널(N=1,013)<br/>
+                   • <strong>고소득 상위 25%(37국):</strong> GDP(p=0.0987), 건강수명 6위(p=0.6367) 모두 행복과 통계적 무관</p>
+              </div>
+              <div class="card" style="border-color:rgba(190,18,60,0.4);background:#fff1f2;">
+                <h3 style="color:var(--accent-rose);">한국의 ‘삶의 선택 자유’: 102위 (하위 30.1%)</h3>
+                <p>• <strong>개인의 자율감:</strong> 삶의 방식과 진로를 스스로 선택·통제하는 주관적 자유도<br/>
+                   • 고소득국 행복 상관 1위(r=0.6491) · 한국 종합 67위</p>
+              </div>
+            </div>
+          </div>
+          <div class="callout-dark ease-item ease-d3">
+            <strong>핵심 인사이트:</strong> “한국인은 왜 행복하지 않을까요?” 우리를 가로막는 병목은 ‘내가 원하는 삶을 주체적으로 선택하는 자유’의 결핍입니다.
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>출처: World Happiness Report (2019~2025, Kaggle) · 표본: 2025년 N=145개국</span>
+          <span>2 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Prediction Model (New Lovable Chart + Easing) -->
+      <section class="slide" data-time="0:35 ~ 0:50" data-script="6대 요인 예측 모델(랜덤포레스트)로 시뮬레이션한 결과, GDP가 10% 성장해도 순위는 6단계 오르는 데 그쳤지만, '삶의 선택 자유'를 상위 25% 수준으로 높이면 단독으로도 67위에서 47위로 20단계 도약했습니다. GDP 성장 효과의 약 3.7배입니다.">
+        <div>
+          <span class="pill-badge">02 · 거시 데이터 예측 모델 &amp; 시뮬레이션</span>
+          <h2 class="slide-title ease-item ease-d1">‘삶의 선택 자유’ 개선 시, 한국 행복 순위는 67위 → 47위(+20단계) 도약합니다.</h2>
+          <div class="img-frame ease-item ease-d2" style="margin:14px 0;">
+            <img src="outputs/ppt_assets/slide04_img1.png" alt="삶의 선택 자유 시뮬레이션" style="max-height:295px;" />
+          </div>
+          <div class="grid-2-eq ease-item ease-d3">
+            <div class="card">
+              <h3>예측 모델 검증 &amp; 조건부 시뮬레이션</h3>
+              <ul>
+                <li><strong>설명력 검증:</strong> 6대 요인 랜덤포레스트 5-Fold CV R² = 0.885</li>
+                <li><strong>경제 대조군(GDP +10%):</strong> 6.133점(+0.093 → 61위, +6단계)</li>
+                <li><strong>선택 자유 상위 25%:</strong> 6.383점(+0.343 → <strong>47위, +20단계</strong>)</li>
+              </ul>
+            </div>
+            <div class="card" style="background:#f0fdfa;border-color:rgba(15,118,110,0.35);">
+              <h3 style="color:var(--accent-teal);">핵심 인사이트 &amp; 미시 타겟 전환</h3>
+              <p style="font-size:15.5px;font-weight:600;">GDP 10% 성장 시 순위 상승은 +6단계에 그치지만, ‘삶의 선택 자유’를 높이면 GDP 성장 효과의 약 3.7배(+0.343점)가 상승하며 세계 47위로 도약합니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>모델: 2025년 단면 OLS(N=145) &amp; 2019~2025 패널 5-Fold CV(N=1,013)</span>
+          <span>3 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: College Student Future Anxiety -->
+      <section class="slide" data-time="0:50 ~ 1:05" data-script="이 '선택 자율성 결핍'은 우리 대학생 현장에서 어떻게 나타날까요? 오픈서베이 2025 리포트에 따르면 대학생 10명 중 7명이 미래 불안을 겪고 있으며, 1위 원인은 불확실한 진로와 일자리(67.1%)였습니다.">
+        <div>
+          <span class="pill-badge">03 · 문제제기 2 (SO WHAT? 대학생 타겟: 미래불안)</span>
+          <h2 class="slide-title ease-item ease-d1">‘선택 자율성’ 결핍은 대학생 현장에서 67.1%의 진로 불안으로 나타납니다.</h2>
+          <div class="grid-2 ease-item ease-d2" style="margin-top:14px;">
+            <div class="img-frame">
+              <img src="outputs/ppt_assets/slide05_img1.png" alt="대학생 미래 불안 원인" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="callout-dark" style="margin-top:0;">
+                <h3 style="font-size:16px;margin-bottom:8px;color:#93c5fd;">거시 데이터 → 대학생 타겟 연결</h3>
+                <p style="font-size:14.5px;color:rgba(252,251,248,0.9);">대학생 10명 중 약 7명이 미래 불안을 겪고 있으며, 불확실한 진로/일자리(67.1%)가 압도적 1위입니다. 나만의 기준 없이 외부 스펙에 쫓기며 ‘삶의 선택 자유’를 잃은 데서 비롯됩니다.</p>
+              </div>
+              <div class="card">
+                <h3>오픈서베이 2025 핵심 통계</h3>
+                <p>• 진로/일자리 <strong>67.1%</strong> · 미래 소득 <strong>54.7%</strong><br/>
+                   • 자산 형성(43.5%), 주거(34.4%), AI·기술 변화(25.8%), 노후·사회 변화(23.0%)</p>
+              </div>
+            </div>
+          </div>
+          <div class="card ease-item ease-d3" style="margin-top:14px;background:var(--warm-tint);">
+            <strong style="font-size:16px;">수치 해석:</strong> <span style="font-size:16px;">불확실한 진로 및 일자리 불안(67.1%)이 가장 큰 것에 주목한다. 이는 ‘개인의 자율감’을 높이는 방향에서 대학생의 진로 불안과 연결해 해결해야 함을 시사한다.</span>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>출처: 오픈서베이 『대학생 트렌드 리포트 2025』</span>
+          <span>4 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Academic Literature -->
+      <section class="slide" data-time="1:05 ~ 1:20" data-script="심리학 논문들은 해법으로 두 가지를 제시합니다. 명확한 자기개념과 진로결정 자율성이 있어야 진로 불안이 줄어들고, 개인화·통합 피드백으로 전달할 때 행동 변화와 상담 몰입 효과(d=1.117)가 극대화됩니다.">
+        <div>
+          <span class="pill-badge">04 · 해결을 위한 학술 근거</span>
+          <h2 class="slide-title ease-item ease-d1">개인의 자율감 및 대학생 미래불안, 해법은 ‘자기이해’와 ‘자기통합’입니다.</h2>
+          <div class="grid-3 ease-item ease-d2" style="margin-top:16px;">
+            <div class="card">
+              <h3>왜 ‘자기이해’인가? — 선택기준 확립</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Campbell et al.(1996) · 최윤정·구본정(2010)</p>
+              <p>외부 스펙이 아닌 ‘나에 대한 일관된 이해(자기개념 명확성)’가 있어야 만성적 자기 회의가 줄고 주체적 선택과 진로적응성이 높아집니다.</p>
+            </div>
+            <div class="card" style="background:var(--warm-tint);">
+              <h3>왜 ‘자기통합’인가? — 숙제 방식 실패</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">McAdams &amp; McLean(2013)</p>
+              <p>심리검사지의 1회성 점수표나 직접 스펙을 적는 숙제 방식(기존 A안)으로는 흩어진 결과가 ‘내 이야기’로 통합되지 못합니다. 시간 속 실제 경험과 엮여야 합니다.</p>
+            </div>
+            <div class="card" style="background:#f0fdfa;border-color:rgba(15,118,110,0.35);">
+              <h3 style="color:var(--accent-teal);">어떻게 바뀌어야 하는가? — 통합 피드백</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Poston &amp; Hanson(2010) 메타분석 (N=1,496)</p>
+              <p>단순 점수 통보가 아닌 개인화·통합 피드백(제안 B안)으로 전달할 때 치료적 효과(<strong>d=0.423</strong>)와 상담 몰입·동맹(<strong>d=1.117</strong>, 대조군 66% 상회)이 나타납니다.</p>
+            </div>
+          </div>
+          <div class="callout-dark ease-item ease-d3" style="text-align:center;">
+            <strong>결론 시사점:</strong> 대학생 삶의 선택 자유와 미래불안 개입을 위해서, 무엇보다 <strong>‘자기이해’</strong>와 <strong>‘자기통합’</strong>적인 방안이 필요함을 시사한다.
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>학술 출처: Campbell(1996) · 최윤정·구본정(2010) · 김도연·조용래(2024) · Poston &amp; Hanson(2010) · McAdams &amp; McLean(2013)</span>
+          <span>5 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Current Methodology & Bottleneck (SWAPPED FIRST) -->
+      <section class="slide" data-time="1:20 ~ 1:35" data-script="지금 우리 학교에도 효원상담원 검사와 학생역량지원시스템이 있지만, 종이 결과지로 흩어지거나 수기 입력이 번거로워 학생들은 결국 외부 취업 앱(48.9%)과 커뮤니티(36.6%)에 의존하고 있습니다. 문제는 검사의 부재가 아니라 '전달 방식'입니다.">
+        <div>
+          <span class="pill-badge">05 · 현재의 방법론 &amp; 현장 병목</span>
+          <h2 class="slide-title ease-item ease-d1">지금의 자기이해 방법론: 학생역량 시스템 / 효원상담원 / 대학생들의 준비</h2>
+          <div class="grid-3 ease-item ease-d2" style="margin-top:16px;">
+            <div class="card">
+              <h3>① 효원상담원 심리검사지 현황</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">종이 결과지 · 일반화된 해석 한계</p>
+              <ul>
+                <li>통계표들을 학생 스스로 분석하기 어렵고 일반화된 해석에 그칩니다.</li>
+                <li>종이 형태이므로 아카이빙 문제가 있으며 개인화된 결과지를 받기 어렵습니다.</li>
+              </ul>
+            </div>
+            <div class="card" style="background:#fffbeb;border-color:rgba(180,83,9,0.28);">
+              <h3 style="color:#b45309;">② 학생역량 &amp; 학생지원 시스템</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">수기 입력의 번거로움</p>
+              <ul>
+                <li>학생역량지원시스템 비교과 기록 사이트가 운영되고 있으나,</li>
+                <li>활동 내역을 학생이 개별적으로 직접 기입해야 해 지속적 기록으로 이어지기 어렵습니다.</li>
+              </ul>
+            </div>
+            <div class="card" style="background:#f0fdfa;border-color:rgba(15,118,110,0.3);">
+              <h3 style="color:var(--accent-teal);">③ 대학생들의 진로·취업 준비 실태</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">외부 정보 + 커뮤니티 경험담 의존</p>
+              <ul>
+                <li>채용·기업 앱/사이트 <strong>48.9%</strong>, 인터넷 커뮤니티 <strong>36.6%</strong>, 대학생 커뮤니티·채용광고 각 <strong>33.6%</strong>, 학교 사이트 <strong>29.0%</strong>.</li>
+                <li>공식 정보와 경험담 탐색으로 불안에 대응합니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout-dark ease-item ease-d3">
+            <p style="margin-bottom:6px;"><strong>전달 방식의 한계:</strong> 표준화된 결과지 한 장으로는 나에게 대입하기 힘들며, 4년치를 취업 직전에 한 번에 회고해야 합니다. 문제는 검사의 유무가 아니라 스펙 숙제처럼 던져주는 전달 방식입니다.</p>
+            <p><strong>해결 방향:</strong> 내 경험(학교생활)을 바탕으로 가시적으로 연계해 주면 행동이 달라질까? → 새로운 콘셉트 제안 &amp; 웹 A/B 테스트 검증!</p>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>현황 출처: 부산대 효원상담원·학생역량지원시스템 운영 현황 · 대학생 진로·취업 채널 활용 통계</span>
+          <span>6 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Solution Concept Bridge (SWAPPED AFTER) -->
+      <section class="slide dark-editorial" data-time="1:35 ~ 1:48" data-script="그래서 제안하는 것이 바로 <부댕이의 자기이해 해방일지>, 즉 전문 심리검사 결과지(TCI·MBTI·직업적성검사)에 나의 수업·과제·독서 경험을 결합한 나만의 보고서입니다.">
+        <div class="star-sparkle" style="top:36px;right:240px;font-size:24px;color:#f59e0b;">✦</div>
+        <div class="star-sparkle" style="bottom:64px;right:60px;font-size:20px;color:#fde68a;animation-delay:1.1s;">✦</div>
+        <div>
+          <span class="pill-badge" style="background:rgba(255,255,255,0.1);color:#fcfbf8;border-color:rgba(255,255,255,0.2);">06 · SOLUTION 핵심 콘셉트</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:16px;">
+            <div style="flex:1;" class="ease-item ease-d1">
+              <h2 class="hero-title" style="font-size:48px;">부댕이의 자기이해 해방일지</h2>
+              <p class="hero-sub">나만을 위한 ‘나’에 대한 보고서: ‘우리 대학 생활 속 경험’을 연결한 심리 검사 결과지</p>
+              <div class="card-dark" style="text-align:center;padding:26px;">
+                <p style="font-size:20px;font-weight:600;color:#fde047;">전문적 심리 검사 결과지</p>
+                <p style="font-size:15.5px;color:rgba(252,251,248,0.88);margin:6px 0 12px;">[나의 검사 결과지: TCI, MBTI, 직업적성검사 … ETC]</p>
+                <p style="font-size:24px;font-weight:700;color:#fcfbf8;">×</p>
+                <p style="font-size:20px;font-weight:600;color:#86efac;margin-top:10px;">대학 생활 경험 결합</p>
+                <p style="font-size:15.5px;color:rgba(252,251,248,0.88);margin-top:6px;">[나만의 학교 도서관 기록, 학교 과제물, 수강한 수업]</p>
+              </div>
+            </div>
+            <img class="ease-item ease-d2" src="outputs/ppt_assets/slide07_img1.png" alt="부댕이" style="width:260px;height:auto;border-radius:16px;" />
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>핵심 공식 | 전문 심리 척도와 실제 캠퍼스 생활 경험의 교차 결합</span>
+          <span>7 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: A/B Test Design -->
+      <section class="slide" data-time="1:48 ~ 2:00" data-script="전달 방식을 바꾸면 대학생의 행동이 달라질까? 직접 웹 A/B 테스트를 설계해 무작위 배정했습니다. A안은 기존의 단발성 정보형 안내, B안은 개인 경험과 심리검사를 교차 아카이빙해 주는 안내입니다.">
+        <div>
+          <span class="pill-badge">07 · A/B 테스트 설계 및 실제 웹 화면</span>
+          <h2 class="slide-title ease-item ease-d1">기존 정보성 검사 결과지(A) vs 개인 경험 교차 아카이빙(B) 무작위 배정</h2>
+          <div class="grid-2-eq ease-item ease-d2" style="margin-top:14px;">
+            <div class="card">
+              <h3>A안 — 일반 심리 검사 결과지 및 기존의 취업 정보성 결과지</h3>
+              <div class="img-frame" style="margin-top:10px;"><img src="outputs/ppt_assets/slide09_img1.png" alt="A안 화면" /></div>
+            </div>
+            <div class="card" style="border-color:rgba(29,91,191,0.4);">
+              <h3 style="color:var(--accent-blue);">B안 — 개인 경험 기반 및 여러 심리검사 결과를 종합해 교차 아카이빙</h3>
+              <div class="img-frame" style="margin-top:10px;"><img src="outputs/ppt_assets/slide09_img2.png" alt="B안 화면" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>실험 설계 | GitHub Pages + Google Sheets 실시간 로그 · JS 50:50 무작위 배정(localStorage 고정)</span>
+          <span>8 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: A/B Test Results -->
+      <section class="slide" data-time="2:00 ~ 2:15" data-script="총 21건의 실제 세션 로그를 분석한 결과, B안은 클릭률 81.8%로 A안(60.0%)보다 +21.8%p 높았고, 모바일에서는 100% 전환을 기록했습니다. 자율성 도움 점수 역시 B안이 5.89점으로 더 높고, 체류시간 중앙값도 24.69초로 약 1.8배 길었습니다.">
+        <div>
+          <span class="pill-badge">08 · A/B 테스트 실증 결과</span>
+          <h2 class="slide-title ease-item ease-d1">B안은 클릭률 +21.8%p 상승(81.8%), 모바일 100% 전환, 체류 중앙값 1.8배 기록</h2>
+          <div class="img-frame ease-item ease-d2" style="margin:14px 0;">
+            <img src="outputs/ppt_assets/slide10_img1.png" alt="A/B 테스트 결과 차트" style="max-height:275px;" />
+          </div>
+          <div class="grid-2-eq ease-item ease-d3">
+            <div class="card">
+              <h3>수치 해석 (표시값 → 비교 → 드라이버 → 의사결정)</h3>
+              <ul>
+                <li><strong>CTR 격차:</strong> B안 81.8%(9/11) vs A안 60.0%(6/10) → <strong>+21.8%p</strong></li>
+                <li><strong>경험 안정성:</strong> B안 자율성 5.89점(최소 4점) vs A안 5.00점(최소 3점)</li>
+                <li><strong>모바일 UX:</strong> B안 모바일 CTR <strong>100%(6/6)</strong> 및 체류 중앙값 24.69초</li>
+              </ul>
+            </div>
+            <div class="card" style="background:#fffbeb;border-color:rgba(180,83,9,0.28);">
+              <h3 style="color:#b45309;">비판적 검증 (이상치·확증편향 점검)</h3>
+              <ul>
+                <li><strong>평균의 함정 제거:</strong> A안 평균 체류(115.93초)는 623초 단일 이상치 착시이며 데스크톱 평균은 1.94초.</li>
+                <li><strong>표본 한계 명시:</strong> 총 21건 파일럿 샘플이므로 추가 수집이 필요하나 B안 확장 타당성 확인.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>표본: 총 21세션(A=10, B=11; 클릭 A=6, B=9)</span>
+          <span>9 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: 2026-2 Recap Web App -->
+      <section class="slide dark-editorial" data-time="2:15 ~ 2:30" data-script="그렇다면 학생들이 손 하나 까딱 안 해도 B안 같은 결과지를 매 학기 받아볼 수 있다면 어떨까요? 실제 저의 2026년 2학기 수업·과제 데이터로 구현한 리캡 웹앱입니다.">
+        <div>
+          <span class="pill-badge" style="background:rgba(255,255,255,0.1);color:#fcfbf8;border-color:rgba(255,255,255,0.2);">09 · 서비스 전환 &amp; 실제 데이터 구현</span>
+          <h2 class="slide-title ease-item ease-d1" style="color:#fcfbf8;">“학생들이 손 하나 까딱 안 해도 B안 같은 결과지를 매 학기 받아볼 수 있다면?”</h2>
+          <div class="grid-2 ease-item ease-d2" style="margin-top:16px;">
+            <div class="photo-collage">
+              <img src="outputs/ppt_assets/slide11_img1.png" alt="부산대 캠퍼스" />
+              <img src="outputs/ppt_assets/slide11_img2.png" alt="노년심리학 과제" />
+              <img src="outputs/ppt_assets/slide11_img3.png" alt="부산대 도서관 기록" />
+              <img src="outputs/ppt_assets/slide11_img4.png" alt="심리학 수업" />
+            </div>
+            <div class="card-dark" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;">
+              <p style="font-size:16px;font-weight:600;color:#fcfbf8;">실제 ‘김영은’ 데이터 기반 프로토타입</p>
+              <p style="font-size:24px;font-weight:600;color:#93c5fd;">2026-2학기 PNU 리캡(Recap) 웹앱</p>
+              <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(147,197,253,0.45);border-radius:10px;padding:16px 22px;font-size:14.5px;color:#fcfbf8;">
+                🔒 개인정보 보호를 위해 외부 링크는 제외하고<br/>발표 현장 비공개 시연으로 대체합니다.
+              </div>
+              <p style="font-size:14px;color:rgba(252,251,248,0.84);margin-top:8px;">
+                “지금 12월인데 학교만 열심히 다닌 것 같은데,<br/>실제로는 엄청 열심히 무언가 한 것 같음.<br/>우리가 발견하지 못했던 거 아닐까?”
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>이론 근거: McAdams &amp; McLean(2013), Goodyear et al.(2005) | 개인정보 보호 비공개 시연</span>
+          <span>10 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: MERGED (Old 12P Academic 3 + Old 13P 3 Differentiators) -->
+      <section class="slide" data-time="2:30 ~ 2:45" data-script="이 웹앱은 세 가지 학술 이론과 서비스 가치가 1대 1로 결합된 결과물입니다. Goodyear의 개념도 매핑으로 노력 0% 연말결산 별자리를 만들고, McLean의 내러티브 정체성으로 AI가 쓸 수 없는 진짜 내 스토리를 쌓으며, Poston과 Hanson의 통합 피드백 원리로 체크 한 번 맞춤 상담까지 연결합니다.">
+        <div>
+          <span class="pill-badge">10 · 서비스 핵심 가치 × 학술적 근거 결합</span>
+          <h2 class="slide-title ease-item ease-d1">학술 이론이 증명한 3가지 가치: 노력 0% 매핑 · 진짜 내 스토리 · 원클릭 상담</h2>
+          <div class="grid-3 ease-item ease-d2" style="margin-top:16px;">
+            <div class="card" style="background:#eef4fb;border-color:#c4d3e8;">
+              <h3 style="color:var(--accent-blue);">① ‘노력 0%’ 연말결산 별자리</h3>
+              <p style="font-size:12.5px;font-weight:600;color:var(--charcoal);margin-bottom:8px;">Goodyear et al.(2005) 개별기술적 개념도</p>
+              <p>• <strong>학술 원리:</strong> 요소 간 연결망을 공간적으로 배치할 때 고유한 인지 구조가 포착됩니다.<br/><br/>
+                 • <strong>서비스 구현:</strong> 백지 자소서 숙제 없이, PLATO 과제와 심리 척도를 시냅스 선으로 자동 매핑해 학기 말 선물처럼 도착합니다.</p>
+            </div>
+            <div class="card" style="background:#f0fdfa;border-color:rgba(15,118,110,0.35);">
+              <h3 style="color:var(--accent-teal);">② AI 없는 ‘진짜 내 스토리’</h3>
+              <p style="font-size:12.5px;font-weight:600;color:var(--charcoal);margin-bottom:8px;">McLean(2013) 내러티브 정체성 이론</p>
+              <p>• <strong>학술 원리:</strong> 추상적 점수만 본다고 정체성이 확립되지 않으며, 구체적 에피소드와 기질을 인과적으로 엮을 때 삶의 통일성을 얻습니다.<br/><br/>
+                 • <strong>서비스 구현:</strong> 수업 주제·과제 해결 방식이 심리검사와 교차 축적되어 4년치 대체 불가 스토리 근거가 됩니다.</p>
+            </div>
+            <div class="card" style="background:#fffbeb;border-color:rgba(180,83,9,0.35);">
+              <h3 style="color:#b45309;">③ 체크 한 번 ‘맞춤 상담 연결’</h3>
+              <p style="font-size:12.5px;font-weight:600;color:var(--charcoal);margin-bottom:8px;">Poston &amp; Hanson(2010) 통합 피드백(N=1,496)</p>
+              <p>• <strong>학술 원리:</strong> 개인화·통합 피드백 시 치료적 효과(d=0.423)와 상담 몰입·동맹(<strong>d=1.117</strong>, 대조군 66% 상회)이 극대화됩니다.<br/><br/>
+                 • <strong>서비스 구현:</strong> 학기 요약 시트를 체크 한 번으로 첨부해 교수님·선배·상담원과 첫 시간부터 깊이 있는 상담을 연결합니다.</p>
+            </div>
+          </div>
+          <div class="callout-dark ease-item ease-d3" style="text-align:center;">
+            <strong>통합 결론:</strong> [자동 개념도 매핑] × [내러티브 정체성] × [개인화 통합 피드백(d=1.117)] = 자기이해 기반 선택 자유 실현
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>학술 근거: Goodyear et al.(2005) · McLean(2013) · Poston &amp; Hanson(2010)</span>
+          <span>11 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Bright Recap-Style Ending -->
+      <section class="slide" data-time="2:45 ~ 3:00" data-script="남들의 스펙 기준에 나를 억지로 끼워 맞추기보다, 내가 걸어온 시간과 선택을 연결해 나만의 기준으로 살아가는 힘. 우리답게 살아가보자, 부댕이들의 자기이해 해방일지! 여러분, SHALL WE? 경청해 주셔서 감사합니다.">
+        <div class="star-sparkle" style="top:28px;left:36px;font-size:24px;color:#f59e0b;">✦</div>
+        <div class="star-sparkle" style="top:42px;right:48px;font-size:22px;color:#1d5bbf;animation-delay:0.8s;">✦</div>
+        <div class="star-sparkle" style="bottom:65px;right:62px;font-size:20px;color:#0f766e;animation-delay:1.5s;">✦</div>
+        <div>
+          <div class="grid-4 ease-item ease-d1">
+            <div class="card" style="text-align:center;background:#fff;border-color:#c4d3e8;"><strong style="color:var(--accent-blue);font-size:13px;">WHR 출발점</strong><br/><span style="font-size:13px;">선택 자유 102위 발견</span></div>
+            <div class="card" style="text-align:center;background:#fff;border-color:#c4d3e8;"><strong style="color:var(--accent-blue);font-size:13px;">대학생 현장</strong><br/><span style="font-size:13px;">진로 불안 67.1% 진단</span></div>
+            <div class="card" style="text-align:center;background:#fff;border-color:#c4d3e8;"><strong style="color:var(--accent-blue);font-size:13px;">웹 A/B 실증</strong><br/><span style="font-size:13px;">B안 CTR 81.8%(+21.8%p)</span></div>
+            <div class="card" style="text-align:center;background:#fff;border-color:#c4d3e8;"><strong style="color:var(--accent-blue);font-size:13px;">2026-2 리캡</strong><br/><span style="font-size:13px;">노력 0% 나만의 기록</span></div>
+          </div>
+
+          <div class="ease-item ease-d2" style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px;background:#ffffff;border:1.5px solid #c4d3e8;border-radius:18px;padding:34px 36px;">
+            <div style="flex:1;">
+              <span class="pill-badge" style="background:#eef4fb;color:#1d5bbf;border-color:#c4d3e8;">★ PNU 자기이해 리캡의 약속</span>
+              <h2 class="slide-title" style="font-size:40px;margin-top:14px;line-height:1.22;">“우리답게 살아가보자,<br/>부댕이들의 자기이해 해방일지”</h2>
+              <p style="font-size:18px;color:var(--muted);margin:14px 0 24px;line-height:1.6;">
+                남들의 스펙 기준에 나를 억지로 끼워 맞추기보다,<br/>내가 걸어온 시간과 선택을 연결해 나만의 기준으로 살아가는 힘.
+              </p>
+              <div style="display:inline-block;background:#1d5bbf;color:#fcfbf8;padding:14px 28px;border-radius:10px;font-size:17px;font-weight:600;box-shadow:var(--btn-inset);">
+                여러분, SHALL WE? 오늘의 기록이 내일의 나를 자유롭게 합니다.
+              </div>
+            </div>
+            <img src="outputs/ppt_assets/slide01_img1.png" alt="부댕이 캐릭터" style="width:240px;height:auto;border-radius:16px;" />
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>[데이터리터러시 교과목] 202306273 심리학과 김영은 | 감사합니다.</span>
+          <span>12 / 12</span>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="script-panel" id="script-panel">
+      <h3>🎙️ 발표 대본 (3분 구성)</h3>
+      <div class="script-time" id="script-time">0:00 ~ 0:20</div>
+      <div class="script-body" id="script-body"></div>
+    </aside>
+  </main>
+
+  <footer class="bottom-bar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="btn-ghost" id="prev-btn">← 이전</button>
+      <button class="btn-dark" id="next-btn">다음 →</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div style="font-size:13px;font-weight:600;" id="slide-counter">1 / 12 (키보드 ← / → 이동)</div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      let current = 0;
+
+      const counterEl = document.getElementById("slide-counter");
+      const progressEl = document.getElementById("progress-fill");
+      const scriptTimeEl = document.getElementById("script-time");
+      const scriptBodyEl = document.getElementById("script-body");
+      const scriptPanel = document.getElementById("script-panel");
+
+      function render(idx) {
+        current = Math.max(0, Math.min(total - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        counterEl.textContent = `${current + 1} / ${total} (키보드 ← / → 이동)`;
+        progressEl.style.width = `${((current + 1) / total) * 100}%`;
+        scriptTimeEl.textContent = `타임라인: ${slides[current].dataset.time || ""}`;
+        scriptBodyEl.textContent = slides[current].dataset.script || "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".toc-card").forEach((el) => {
+        el.addEventListener("click", () => render(Number(el.dataset.jump)));
+      });
+
+      document.getElementById("prev-btn").addEventListener("click", () => render(current - 1));
+      document.getElementById("next-btn").addEventListener("click", () => render(current + 1));
+      document.getElementById("toggle-script").addEventListener("click", () => scriptPanel.classList.toggle("open"));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); render(current + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); render(current - 1); }
+      });
+
+      render(0);
+    })();
+  </script>
+</body>
+</html>

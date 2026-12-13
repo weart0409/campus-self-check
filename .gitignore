@@ -1,0 +1,3 @@
+
+# Exclude personal recap HTML from public GitHub repo
+pnu_semester_recap*.html
