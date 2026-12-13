@@ -87,6 +87,30 @@
       0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.85; }
       50% { transform: translateY(-6px) rotate(12deg) scale(1.12); opacity: 1; }
     }
+    @keyframes titlePop {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      70% { opacity: 1; transform: scale(1.025) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .slide.active .title-pop {
+      animation: titlePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: left center;
+    }
+    .sky-bright {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.25), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(244, 63, 94, 0.08), transparent 40%),
+        linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%) !important;
+      color: var(--charcoal) !important;
+      border-color: #bae6fd !important;
+    }
+    .sticker {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      font-size: 26px;
+      animation: floatStar 4.2s ease-in-out infinite;
+    }
 
     .slide {
       display: none;
@@ -238,11 +262,11 @@
           <span class="pill-badge" style="background:rgba(255,255,255,0.1);color:#fcfbf8;border-color:rgba(255,255,255,0.2);">데이터리터러시 교과목 기말 프로젝트 · PNU Students</span>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:12px;">
             <div style="flex:1;" class="ease-item ease-d1">
-              <h1 class="hero-title">부댕이의 자기이해 해방일지</h1>
+              <h1 class="hero-title title-pop">부댕이의 자기이해 해방일지</h1>
               <p class="hero-sub">자기이해 × 대학 생활 속 경험을 연결해, 나만의 선택 기준과 스토리를 찾다.</p>
               <div class="card-dark">
-                <p style="font-size:15.5px;color:#fcfbf8;margin-bottom:6px;"><strong>★ 해방(解放)</strong>: 세상과 타인의 기준에서, 자기이해로 나만의 선택 기준을 찾다.</p>
-                <p style="font-size:15px;color:rgba(252,251,248,0.85);">“지금의 나에게, 앞으로의 나에게 줄 선물. 나만의 자기이해 보고서”</p>
+                <p style="font-size:18px;font-weight:700;color:#fde047;margin-bottom:8px;">★ 해방(解放): 세상과 타인의 기준에서, 자기이해로 나만의 선택 기준을 찾다.</p>
+                <p style="font-size:15px;color:rgba(252,251,248,0.88);">“지금의 나에게, 앞으로의 나에게 줄 선물. 나만의 자기이해 보고서”</p>
               </div>
               <p style="font-size:13.5px;font-weight:600;color:#fde68a;margin-top:16px;">✦ 발표 전체 목차 (클릭 시 이동)</p>
               <div class="toc-grid ease-item ease-d2">
@@ -267,7 +291,7 @@
       <section class="slide" data-time="0:20 ~ 0:35" data-script="출발점은 2019년부터 2025년까지 145개국을 추적한 세계 행복 보고서 데이터입니다. 한국은 건강수명 6위, GDP 상위 25%이지만 고소득국 내에서는 돈과 건강수명이 행복과 유의한 상관을 보이지 않았습니다. 대신 행복과 가장 강하게 맞물린 변수는 '삶의 선택 자유'였고, 한국은 145개국 중 102위(하위 30.1%)였습니다.">
         <div>
           <span class="pill-badge">01 · 출발점 (WHR 데이터 분석)</span>
-          <h2 class="slide-title ease-item ease-d1">경제·건강 최상위권 한국, 낮은 행복의 병목은 ‘삶의 선택 자유’(102위)입니다.</h2>
+          <h2 class="slide-title ease-item ease-d1">경제·건강 <span style="color:#1d5bbf;">최상위권(GDP 24위·건강 6위)</span> 한국, <span style="color:#dc2626;">낮은 행복(67위)의 병목은 ‘삶의 선택 자유’(102위)입니다.</span></h2>
           <div class="grid-2 ease-item ease-d2" style="margin-top:16px;">
             <div class="img-frame">
               <img src="outputs/ppt_assets/slide03_img1.png" alt="2025 대한민국 6대 요인 글로벌 상대 위치" />
@@ -299,7 +323,7 @@
       <section class="slide" data-time="0:35 ~ 0:50" data-script="6대 요인 예측 모델(랜덤포레스트)로 시뮬레이션한 결과, GDP가 10% 성장해도 순위는 6단계 오르는 데 그쳤지만, '삶의 선택 자유'를 상위 25% 수준으로 높이면 단독으로도 67위에서 47위로 20단계 도약했습니다. GDP 성장 효과의 약 3.7배입니다.">
         <div>
           <span class="pill-badge">02 · 거시 데이터 예측 모델 &amp; 시뮬레이션</span>
-          <h2 class="slide-title ease-item ease-d1">‘삶의 선택 자유’ 개선 시, 한국 행복 순위는 67위 → 47위(+20단계) 도약합니다.</h2>
+          <h2 class="slide-title ease-item ease-d1"><span style="color:#dc2626;">‘삶의 선택 자유’</span> 개선 시, 한국 행복 순위는 67위 → 47위<span style="color:#dc2626;">(+20단계)</span> 도약합니다.</h2>
           <div class="img-frame ease-item ease-d2" style="margin:14px 0;">
             <img src="outputs/ppt_assets/slide04_img1.png" alt="삶의 선택 자유 시뮬레이션" style="max-height:295px;" />
           </div>
@@ -328,7 +352,7 @@
       <section class="slide" data-time="0:50 ~ 1:05" data-script="이 '선택 자율성 결핍'은 우리 대학생 현장에서 어떻게 나타날까요? 오픈서베이 2025 리포트에 따르면 대학생 10명 중 7명이 미래 불안을 겪고 있으며, 1위 원인은 불확실한 진로와 일자리(67.1%)였습니다.">
         <div>
           <span class="pill-badge">03 · 문제제기 2 (SO WHAT? 대학생 타겟: 미래불안)</span>
-          <h2 class="slide-title ease-item ease-d1">‘선택 자율성’ 결핍은 대학생 현장에서 67.1%의 진로 불안으로 나타납니다.</h2>
+          <h2 class="slide-title ease-item ease-d1">‘선택 자율성’ 결핍은 대학생 현장에서 67.1%의 <span style="color:#2563eb;">진로 불안</span>으로 나타납니다.</h2>
           <div class="grid-2 ease-item ease-d2" style="margin-top:14px;">
             <div class="img-frame">
               <img src="outputs/ppt_assets/slide05_img1.png" alt="대학생 미래 불안 원인" />
@@ -360,22 +384,23 @@
         <div>
           <span class="pill-badge">04 · 해결을 위한 학술 근거</span>
           <h2 class="slide-title ease-item ease-d1">개인의 자율감 및 대학생 미래불안, 해법은 ‘자기이해’와 ‘자기통합’입니다.</h2>
-          <div class="grid-3 ease-item ease-d2" style="margin-top:16px;">
+          <div class="grid-2-eq ease-item ease-d2" style="margin-top:16px;">
             <div class="card">
-              <h3>왜 ‘자기이해’인가? — 선택기준 확립</h3>
+              <h3 style="font-size:20px;">왜 ‘자기이해’인가? — 선택기준 확립</h3>
               <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Campbell et al.(1996) · 최윤정·구본정(2010)</p>
               <p>외부 스펙이 아닌 ‘나에 대한 일관된 이해(자기개념 명확성)’가 있어야 만성적 자기 회의가 줄고 주체적 선택과 진로적응성이 높아집니다.</p>
             </div>
             <div class="card" style="background:var(--warm-tint);">
-              <h3>왜 ‘자기통합’인가? — 숙제 방식 실패</h3>
+              <h3 style="font-size:20px;">왜 ‘자기통합’인가? — 숙제 방식 실패</h3>
               <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">McAdams &amp; McLean(2013)</p>
               <p>심리검사지의 1회성 점수표나 직접 스펙을 적는 숙제 방식(기존 A안)으로는 흩어진 결과가 ‘내 이야기’로 통합되지 못합니다. 시간 속 실제 경험과 엮여야 합니다.</p>
             </div>
-            <div class="card" style="background:#f0fdfa;border-color:rgba(15,118,110,0.35);">
-              <h3 style="color:var(--accent-teal);">어떻게 바뀌어야 하는가? — 통합 피드백</h3>
-              <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Poston &amp; Hanson(2010) 메타분석 (N=1,496)</p>
-              <p>단순 점수 통보가 아닌 개인화·통합 피드백(제안 B안)으로 전달할 때 치료적 효과(<strong>d=0.423</strong>)와 상담 몰입·동맹(<strong>d=1.117</strong>, 대조군 66% 상회)이 나타납니다.</p>
-            </div>
+          </div>
+          <div class="ease-item ease-d2" style="text-align:center;font-size:28px;font-weight:700;color:var(--accent-teal);margin:6px 0;">↓</div>
+          <div class="card ease-item ease-d3" style="background:#f0fdfa;border:1.5px solid rgba(15,118,110,0.4);">
+            <h3 style="font-size:20px;color:var(--accent-teal);">어떻게 바뀌어야 하는가? — 통합 피드백</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">Poston &amp; Hanson(2010) 메타분석 (17개 연구, N=1,496)</p>
+            <p style="font-size:15.5px;">단순 점수 통보가 아닌 개인화·통합 피드백(제안 B안)으로 전달할 때 유의미한 치료적 효과(<strong>d=0.423</strong>)와 매우 큰 상담 몰입·동맹 효과(<strong>d=1.117</strong>, 대조군 66% 상회)가 나타납니다.</p>
           </div>
           <div class="callout-dark ease-item ease-d3" style="text-align:center;">
             <strong>결론 시사점:</strong> 대학생 삶의 선택 자유와 미래불안 개입을 위해서, 무엇보다 <strong>‘자기이해’</strong>와 <strong>‘자기통합’</strong>적인 방안이 필요함을 시사한다.
@@ -429,22 +454,26 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: Solution Concept Bridge (SWAPPED AFTER) -->
-      <section class="slide dark-editorial" data-time="1:35 ~ 1:48" data-script="그래서 제안하는 것이 바로 <부댕이의 자기이해 해방일지>, 즉 전문 심리검사 결과지(TCI·MBTI·직업적성검사)에 나의 수업·과제·독서 경험을 결합한 나만의 보고서입니다.">
-        <div class="star-sparkle" style="top:36px;right:240px;font-size:24px;color:#f59e0b;">✦</div>
-        <div class="star-sparkle" style="bottom:64px;right:60px;font-size:20px;color:#fde68a;animation-delay:1.1s;">✦</div>
+      <!-- SLIDE 7: Solution Concept Bridge (Sky-Blue + Stickers) -->
+      <section class="slide sky-bright" data-time="1:35 ~ 1:48" data-script="그래서 제안하는 것이 바로 <부댕이의 자기이해 해방일지>, 즉 전문 심리검사 결과지(TCI·MBTI·직업적성검사)에 나의 수업·과제·독서 경험을 결합한 나만의 보고서입니다.">
+        <div class="sticker" style="top:26px;right:280px;color:#f59e0b;">★</div>
+        <div class="sticker" style="top:46px;right:48px;color:#f43f5e;animation-delay:0.7s;">♥</div>
+        <div class="sticker" style="bottom:68px;left:36px;color:#10b981;animation-delay:1.2s;">▲</div>
+        <div class="sticker" style="bottom:78px;right:260px;color:#f59e0b;animation-delay:1.6s;">✦</div>
+        <div class="sticker" style="top:130px;left:420px;color:#f43f5e;font-size:20px;animation-delay:0.4s;">♥</div>
+        <div class="sticker" style="bottom:140px;right:38px;color:#2563eb;font-size:22px;animation-delay:1.0s;">▲</div>
         <div>
-          <span class="pill-badge" style="background:rgba(255,255,255,0.1);color:#fcfbf8;border-color:rgba(255,255,255,0.2);">06 · SOLUTION 핵심 콘셉트</span>
+          <span class="pill-badge" style="background:#ffffff;color:#1d5bbf;border-color:#93c5fd;">06 · SOLUTION 핵심 콘셉트</span>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:16px;">
             <div style="flex:1;" class="ease-item ease-d1">
-              <h2 class="hero-title" style="font-size:48px;">부댕이의 자기이해 해방일지</h2>
-              <p class="hero-sub">나만을 위한 ‘나’에 대한 보고서: ‘우리 대학 생활 속 경험’을 연결한 심리 검사 결과지</p>
-              <div class="card-dark" style="text-align:center;padding:26px;">
-                <p style="font-size:20px;font-weight:600;color:#fde047;">전문적 심리 검사 결과지</p>
-                <p style="font-size:15.5px;color:rgba(252,251,248,0.88);margin:6px 0 12px;">[나의 검사 결과지: TCI, MBTI, 직업적성검사 … ETC]</p>
-                <p style="font-size:24px;font-weight:700;color:#fcfbf8;">×</p>
-                <p style="font-size:20px;font-weight:600;color:#86efac;margin-top:10px;">대학 생활 경험 결합</p>
-                <p style="font-size:15.5px;color:rgba(252,251,248,0.88);margin-top:6px;">[나만의 학교 도서관 기록, 학교 과제물, 수강한 수업]</p>
+              <h2 class="hero-title" style="font-size:48px;color:#1c1c1c;">부댕이의 자기이해 해방일지</h2>
+              <p class="hero-sub" style="color:#1d5bbf;font-weight:600;">나만을 위한 ‘나’에 대한 보고서: ‘우리 대학 생활 속 경험’을 연결한 심리 검사 결과지</p>
+              <div style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:16px;text-align:center;padding:26px;">
+                <p style="font-size:21px;font-weight:700;color:#d97706;">★ 전문적 심리 검사 결과지</p>
+                <p style="font-size:15.5px;color:#1c1c1c;margin:6px 0 12px;">[나의 검사 결과지: TCI, MBTI, 직업적성검사 … ETC]</p>
+                <p style="font-size:24px;font-weight:700;color:#1d5bbf;">×</p>
+                <p style="font-size:21px;font-weight:700;color:#0f766e;margin-top:10px;">♥ 대학 생활 경험 결합</p>
+                <p style="font-size:15.5px;color:#1c1c1c;margin-top:6px;">[나만의 학교 도서관 기록, 학교 과제물, 수강한 수업]</p>
               </div>
             </div>
             <img class="ease-item ease-d2" src="outputs/ppt_assets/slide07_img1.png" alt="부댕이" style="width:260px;height:auto;border-radius:16px;" />
